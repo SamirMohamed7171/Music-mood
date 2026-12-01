@@ -1,82 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c12">
-  <meta name="description" content="Moodwave — choose a mood and discover music that fits.">
-  <title>Moodwave — Music for every mood</title>
+  <meta name="description" content="Moodwave: discover music for every moment.">
+  <title>Moodwave</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <main class="app">
-    <header class="header">
-      <a class="brand" href="#" aria-label="Moodwave home">
-        <span class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span>Moodwave</span>
-      </a>
-      <p class="header-label">Music for every moment</p>
+    <header class="topbar">
+      <a class="brand" href="#" id="home-link"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>moodwave</a>
+      <div class="top-right"><span class="live-dot"></span><span>YOUR PERSONAL MUSIC SPACE</span></div>
     </header>
 
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Choose your mood</p>
-      <h1 id="page-title">What does your<br><span>moment feel like?</span></h1>
+    <section class="intro">
+      <p class="eyebrow">A soundtrack for right now</p>
+      <h1>Find the sound<br>of <span>your moment.</span></h1>
+      <p class="subhead">Pick a mood. Discover something worth listening to.</p>
+    </section>
 
-      <div class="mood-grid" role="group" aria-label="Choose a mood">
-        <button class="mood-card" type="button" data-mood="happy" aria-pressed="false">
-          <span class="mood-icon" aria-hidden="true">☀</span>
-          <span class="mood-copy"><strong>Happy</strong><small>Bright & uplifting</small></span>
-          <span class="mood-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="mood-card" type="button" data-mood="sad" aria-pressed="false">
-          <span class="mood-icon" aria-hidden="true">◐</span>
-          <span class="mood-copy"><strong>Sad</strong><small>Quiet & reflective</small></span>
-          <span class="mood-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="mood-card" type="button" data-mood="calm" aria-pressed="false">
-          <span class="mood-icon" aria-hidden="true">≈</span>
-          <span class="mood-copy"><strong>Calm</strong><small>Soft & peaceful</small></span>
-          <span class="mood-arrow" aria-hidden="true">↗</span>
-        </button>
-
-        <button class="mood-card" type="button" data-mood="energetic" aria-pressed="false">
-          <span class="mood-icon" aria-hidden="true">ϟ</span>
-          <span class="mood-copy"><strong>Energetic</strong><small>Bold & unstoppable</small></span>
-          <span class="mood-arrow" aria-hidden="true">↗</span>
-        </button>
+    <section class="moods-section" aria-label="Choose a mood">
+      <div class="section-head"><h2>Choose your mood</h2><span>01 / MOOD</span></div>
+      <div class="mood-grid" id="mood-grid">
+        <button class="mood-card" data-mood="happy"><span class="mood-symbol">☀</span><span><b>Happy</b><small>Bright, feel-good sounds</small></span><span class="card-arrow">↗</span></button>
+        <button class="mood-card" data-mood="sad"><span class="mood-symbol">☾</span><span><b>Melancholy</b><small>Quiet, emotional tracks</small></span><span class="card-arrow">↗</span></button>
+        <button class="mood-card" data-mood="calm"><span class="mood-symbol">≈</span><span><b>Calm</b><small>Slow down and breathe</small></span><span class="card-arrow">↗</span></button>
+        <button class="mood-card" data-mood="energetic"><span class="mood-symbol">ϟ</span><span><b>Energetic</b><small>Big beats, big energy</small></span><span class="card-arrow">↗</span></button>
+        <button class="mood-card" data-mood="romantic"><span class="mood-symbol">♡</span><span><b>Romantic</b><small>Warm and heartfelt</small></span><span class="card-arrow">↗</span></button>
+        <button class="mood-card" data-mood="gaming"><span class="mood-symbol">⌁</span><span><b>Gaming</b><small>Immersive soundtracks</small></span><span class="card-arrow">↗</span></button>
+        <button class="mood-card" data-mood="night"><span class="mood-symbol">✦</span><span><b>Late night</b><small>After-hours atmosphere</small></span><span class="card-arrow">↗</span></button>
+        <button class="mood-card" data-mood="focus"><span class="mood-symbol">◎</span><span><b>Focus</b><small>Music to lock in</small></span><span class="card-arrow">↗</span></button>
       </div>
     </section>
 
-    <section class="player" id="player" aria-label="Music player" hidden>
-      <div class="player-heading">
-        <div>
-          <p class="now-playing"><span></span> Now playing</p>
-          <h2 id="song-title">Song title</h2>
-          <p id="song-artist">Artist</p>
-        </div>
-        <span class="mood-badge" id="mood-badge">Happy</span>
+    <section class="discover" id="discover" hidden>
+      <div class="section-head"><div><p class="eyebrow">02 / DISCOVER</p><h2 id="results-title">Happy picks</h2></div><span id="result-count">Loading...</span></div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search any song or artist..." autocomplete="off"><kbd>ENTER</kbd></label>
+        <select id="language-filter" aria-label="Music language">
+          <option value="all">All languages</option><option value="Arabic">Arabic</option><option value="English">English</option><option value="Other">Other</option>
+        </select>
       </div>
-
-      <div class="video-wrap">
-        <iframe id="yt-player" title="YouTube music player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-
-      <div class="player-actions">
-        <button class="action action-primary" id="btn-next" type="button">Next song <span aria-hidden="true">→</span></button>
-        <button class="action" id="btn-change" type="button">Change mood</button>
-      </div>
+      <div class="status" id="status" role="status">Finding music for your mood...</div>
+      <div class="track-list" id="track-list"></div>
+      <button class="load-more" id="load-more" hidden>Find more tracks <span>＋</span></button>
     </section>
 
-    <footer>© <span id="year"></span> Moodwave</footer>
+    <section class="player-panel" id="player-panel" hidden>
+      <div class="player-top"><div><p class="eyebrow">NOW PLAYING</p><h2 id="playing-title">Choose a track</h2><p id="playing-channel"></p></div><span class="playing-pill"><i></i> MOODWAVE PLAYER</span></div>
+      <div class="video-frame"><div id="yt-player"></div></div>
+      <div class="player-bottom"><span id="playing-note">Playback is provided by YouTube.</span><a id="youtube-link" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+    </section>
+
+    <footer><span>MOODWAVE</span><span>Made for your own little corner of the internet.</span></footer>
   </main>
-
+  <script src="catalogue.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
