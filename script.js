@@ -1,4 +1,4 @@
-const API_BASE = "https://music-mood.inthesontodood1tt.workers.dev/";
+const API_BASE = "https://music-mood.inthesontodood1tt.workers.dev";
 const moodLabels = {
   happy: "Happy picks", sad: "Melancholy picks", calm: "Calm picks",
   energetic: "High-energy picks", romantic: "Romantic picks",
