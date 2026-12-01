@@ -1,18 +1,79 @@
-:root{--bg:#0b0b11;--panel:#13131d;--panel2:#191925;--ink:#f4f3f8;--muted:#92919f;--line:rgba(255,255,255,.085);--accent:#c8ff56;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-button,input,select{font:inherit}.ambient{position:fixed;z-index:-1;pointer-events:none;filter:blur(90px);opacity:.13;border-radius:50%}.ambient-one{width:420px;height:420px;background:#a4d83e;top:-240px;right:4%}.ambient-two{width:360px;height:360px;background:#6b63ca;top:720px;left:-240px}
-.app{width:min(1120px,calc(100% - 52px));margin:auto}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font:800 20px Manrope,sans-serif;letter-spacing:-1px}.brand-mark{height:29px;width:29px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;gap:2px}.brand-mark i{display:block;width:2px;border-radius:3px;background:var(--accent)}.brand-mark i:nth-child(1){height:7px}.brand-mark i:nth-child(2){height:14px}.brand-mark i:nth-child(3){height:10px}.brand-mark i:nth-child(4){height:5px}
-.top-right{font-size:10px;letter-spacing:1.5px;color:var(--muted);display:flex;align-items:center;gap:9px}.live-dot,.playing-pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #c8ff5670}
-.intro{padding:76px 0 50px}.eyebrow{margin:0 0 13px;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.intro h1{font:800 clamp(48px,7.4vw,88px)/.99 Manrope,sans-serif;letter-spacing:-5px;margin:0;max-width:800px}.intro h1 span{color:#777784}.subhead{color:var(--muted);font-size:15px;margin:22px 0 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:17px}.section-head h2{font:700 22px Manrope,sans-serif;letter-spacing:-.8px;margin:0}.section-head>span{color:#777784;font-size:10px;letter-spacing:1.4px}.mood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.mood-card{min-height:112px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#171722,#111119);color:var(--ink);padding:17px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;text-align:left;align-items:start;cursor:pointer;transition:.2s}.mood-card:hover,.mood-card.active{transform:translateY(-3px);border-color:#c8ff5680;background:#1b1d1a}.mood-symbol{grid-column:1;grid-row:1;color:var(--accent);font-size:22px}.mood-card>span:nth-child(2){grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:3px}.mood-card b{font:700 15px Manrope,sans-serif}.mood-card small{font-size:11px;color:var(--muted)}.card-arrow{grid-column:2;grid-row:1;color:#777784}
-.discover{padding:74px 0 0}.discover .section-head{align-items:end}.discover .section-head h2{font-size:30px}.filters{display:flex;gap:10px;margin:22px 0 15px}.search-box{height:48px;flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted)}.search-box>span{font-size:22px}.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}.search-box kbd{font-size:9px;letter-spacing:1px;color:#6d6c78}.filters select{width:155px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);padding:0 12px;outline:none}
-.status{color:var(--muted);font-size:12px;padding:12px 2px}.track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.track{min-width:0;display:flex;align-items:center;gap:13px;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--panel);transition:.18s}.track:hover{border-color:#ffffff30;background:var(--panel2)}.thumb{width:68px;height:58px;flex:0 0 68px;object-fit:cover;border-radius:8px;background:#222}.track-info{min-width:0;flex:1}.track-info strong,.track-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-info strong{font-size:12px;font-weight:700}.track-info small{font-size:10px;color:var(--muted);margin-top:5px}.play-track{height:35px;width:35px;flex:0 0 35px;border:1px solid var(--line);border-radius:50%;background:#20202b;color:var(--accent);cursor:pointer;font-size:13px}.play-track:hover{background:var(--accent);color:#101010}.load-more{display:block;margin:18px auto 0;padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font-size:12px}.load-more:hover{border-color:var(--accent)}
-.player-panel{margin:64px auto 55px;max-width:850px;padding:22px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#171722,#101018);animation:rise .35s ease}.player-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:17px}.player-top h2{font:700 20px Manrope,sans-serif;margin:0 0 4px;letter-spacing:-.5px}.player-top p:last-child{color:var(--muted);font-size:12px;margin:0}.playing-pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:30px;padding:8px 10px;color:var(--muted);font-size:9px;letter-spacing:1px;white-space:nowrap}.video-frame{aspect-ratio:16/9;background:#050508;border-radius:12px;overflow:hidden}.video-frame iframe{width:100%;height:100%;border:0;display:block}.player-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:13px;color:var(--muted);font-size:10px}.player-bottom a{color:var(--accent);text-decoration:none}
-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:23px 0 30px;color:#696875;font-size:10px}footer span:first-child{letter-spacing:2px;font-weight:700}
-[hidden]{display:none!important}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:800px){.mood-grid{grid-template-columns:repeat(2,1fr)}.intro{padding-top:60px}.track-list{grid-template-columns:1fr}}
-@media(max-width:500px){.app{width:calc(100% - 28px)}.topbar{height:68px}.top-right{font-size:8px;letter-spacing:.8px}.intro{padding:53px 0 38px}.intro h1{letter-spacing:-3px}.subhead{font-size:13px}.mood-card{min-height:105px;padding:14px}.mood-card small{font-size:10px}.filters{flex-direction:column}.filters select{height:45px;width:100%}.player-panel{padding:12px;margin-top:45px}.playing-pill{font-size:8px}.player-bottom{flex-direction:column}footer{flex-direction:column;gap:8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-.placeholder-thumb{display:grid;place-items:center;background:linear-gradient(135deg,#29243d,#171722);color:#b8a8ff;font-size:26px;flex:0 0 auto}
+const API_BASE = "PASTE_YOUR_WORKER_URL_HERE";
+const moodLabels = {
+  happy: "Happy picks", sad: "Melancholy picks", calm: "Calm picks",
+  energetic: "High-energy picks", romantic: "Romantic picks",
+  gaming: "Gaming soundtracks", night: "Late-night picks", focus: "Focus music"
+};
+const state = { mood: "happy", tracks: [], query: "", language: "all", busy: false };
+const $ = (id) => document.getElementById(id);
+const moodButtons = [...document.querySelectorAll(".mood-card")];
+function apiReady() { return API_BASE.startsWith("https://") && !API_BASE.includes("PASTE_"); }
+function showStatus(message) { $("status").textContent = message; }
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+function renderTracks() {
+  const list = $("track-list"); list.innerHTML = "";
+  const visible = state.tracks.filter(t => state.language === "all" || t.language === state.language);
+  if (!visible.length) list.innerHTML = '<p class="status">No tracks in this language filter. Try another one.</p>';
+  for (const track of visible) {
+    const card = document.createElement("article"); card.className = "track";
+    const thumb = track.thumbnail ? `<img class="thumb" loading="lazy" src="${escapeHtml(track.thumbnail)}" alt="">` : '<div class="thumb placeholder-thumb">♫</div>';
+    card.innerHTML = `${thumb}<div class="track-info"><strong>${escapeHtml(track.title)}</strong><small>${escapeHtml(track.artist || track.channelTitle || "Curated pick")}</small></div><button class="play-track" type="button" aria-label="Play ${escapeHtml(track.title)}">▶</button>`;
+    card.querySelector("button").addEventListener("click", () => playTrack(track)); list.appendChild(card);
+  }
+  $("result-count").textContent = `${visible.length} TRACK${visible.length === 1 ? "" : "S"}`;
+  $("load-more").hidden = true;
+}
+function showMood(mood) {
+  state.mood = mood; state.query = "";
+  state.tracks = (window.MOODWAVE_CATALOG?.[mood] || []).map((t, i) => ({ ...t, id: `${mood}-${i}` }));
+  $("search-input").value = "";
+  moodButtons.forEach(b => b.classList.toggle("active", b.dataset.mood === mood));
+  $("results-title").textContent = moodLabels[mood]; $("discover").hidden = false;
+  $("player-panel").hidden = true; $("yt-player").replaceChildren();
+  renderTracks();
+  showStatus(`${state.tracks.length} handpicked tracks. Choose one to find an Egypt-playable YouTube version.`);
+}
+async function findPlayable(query) {
+  if (!apiReady()) throw new Error("Add your Cloudflare Worker URL in script.js first. See README.md.");
+  const response = await fetch(`${API_BASE}/search?${new URLSearchParams({ q: query, pageToken: "" })}`);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data.items || [];
+}
+async function playTrack(track) {
+  if (state.busy) return;
+  state.busy = true; showStatus(`Finding a playable version of “${track.title}”...`);
+  try {
+    const results = await findPlayable(track.query || `${track.title} ${track.artist || ""} official audio`);
+    if (!results.length) throw new Error("No embeddable Egypt-available version was found. Try another track.");
+    const result = results[0];
+    $("player-panel").hidden = false; $("playing-title").textContent = track.title;
+    $("playing-channel").textContent = `${track.artist || result.channelTitle} · YouTube result: ${result.channelTitle}`;
+    $("youtube-link").href = `https://www.youtube.com/watch?v=${encodeURIComponent(result.videoId)}`;
+    const frame = document.createElement("iframe"); frame.title = `YouTube player: ${track.title}`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(result.videoId)}?autoplay=1&playsinline=1&rel=0`;
+    frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"; frame.allowFullscreen = true;
+    $("yt-player").replaceChildren(frame); $("player-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    showStatus("Playing a version that passed YouTube's embeddable and Egypt-region checks. If playback is blocked by a later platform restriction, use Open on YouTube.");
+  } catch (error) { showStatus(error.message); }
+  finally { state.busy = false; }
+}
+async function searchCustom(query) {
+  if (!apiReady()) { showStatus("Setup needed: add your Cloudflare Worker URL in script.js. See README.md."); return; }
+  state.busy = true; showStatus("Searching YouTube for playable matches...");
+  try {
+    const results = await findPlayable(query);
+    state.tracks = results.map((t, i) => ({ ...t, id: `search-${i}`, artist: t.channelTitle, language: /[\u0600-\u06ff]/.test(t.title+t.channelTitle) ? "Arabic" : "English", query: `${t.title} ${t.channelTitle} official audio` }));
+    renderTracks(); showStatus(results.length ? "Choose a result to play." : "No playable matches. Try another search.");
+  } catch (error) { showStatus(`Couldn't search: ${error.message}`); }
+  finally { state.busy = false; }
+}
+moodButtons.forEach(button => button.addEventListener("click", () => showMood(button.dataset.mood)));
+$("language-filter").addEventListener("change", (event) => { state.language = event.target.value; renderTracks(); });
+$("search-input").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") { const query = event.currentTarget.value.trim(); if (query) { state.query = query; searchCustom(query); } }
+});
+$("home-link").addEventListener("click", (event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+showMood("happy");
